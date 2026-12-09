@@ -40,10 +40,14 @@ export function part2(
   return part1(input.trim().split("\n").map((l) => l.trim()).join(""));
 }
 
-if (import.meta.main) {
+export async function run() {
   const input = await readFile("./day-04.txt", "utf-8");
 
   console.log(part1(input));
 
   console.log(part2(input));
+}
+
+if (import.meta.main) {
+  await run();
 }

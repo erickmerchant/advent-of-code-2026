@@ -34,10 +34,14 @@ export function* day1(input: string): Iterable<number> {
   yield part2;
 }
 
-if (import.meta.main) {
+export async function run() {
   const input = await readFile("./day-01.txt", "utf-8");
 
   for (const result of day1(input)) {
     console.log(result);
   }
+}
+
+if (import.meta.main) {
+  await run();
 }

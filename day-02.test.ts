@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert";
 import { part1, part2 } from "./day-02.ts";
 
-test(() => {
+test("day 2", () => {
   assert.equal(16, part1("obbvb"));
 
   assert.equal(32, part2("rybryb"));

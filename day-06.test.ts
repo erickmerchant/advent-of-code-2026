@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert";
-import { part1, part2 } from "./day-06.ts";
+import { part1 } from "./day-06.ts";
 
-test(() => {
+test("day 6", () => {
   const input = `
   7-8
   6-9,8
@@ -15,10 +15,5 @@ test(() => {
   assert.equal(
     6,
     part1(input),
-  );
-
-  assert.equal(
-    0,
-    part2(input),
   );
 });

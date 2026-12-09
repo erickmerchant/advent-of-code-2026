@@ -78,10 +78,14 @@ export function part2(
   return count;
 }
 
-if (import.meta.main) {
+export async function run() {
   const input = await readFile("./day-03.txt", "utf-8");
 
   console.log(part1(input));
 
   console.log(part2(input));
+}
+
+if (import.meta.main) {
+  await run();
 }

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert";
 import { day1 } from "./day-01.ts";
 
-test(() => {
+test("day 1", () => {
   const input = `
   57
   57
