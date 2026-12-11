@@ -20,20 +20,22 @@ function parse(input: string): Locations {
   const locations: Locations = new Map();
 
   for (const ln of input.trim().split("\n").map((s) => s.trim())) {
-    const [id, ...args] = [...ln.matchAll(/([A-Z]+|\-?[0-9]+)/g)].map((
+    const [id, ...args] = [
+      ...ln.matchAll(/(between|at|from|[A-Z]+|\-?[0-9]+)/g),
+    ].map((
       [match],
     ) => match);
 
-    if (ln.includes("is between")) {
-      const [a, b] = args;
+    if (args.includes("between")) {
+      const [, a, b] = args;
 
       locations.set(id, { between: [a, b] });
-    } else if (ln.includes("is at")) {
-      const [x, y] = args;
+    } else if (args.includes("at")) {
+      const [, x, y] = args;
 
       locations.set(id, { at: [+x, +y] });
-    } else {
-      const [x, y, a] = args;
+    } else if (args.includes("from")) {
+      const [x, y, , a] = args;
 
       locations.set(id, { from: [+x, +y, a] });
     }
@@ -45,35 +47,24 @@ function parse(input: string): Locations {
 function find(
   input: string,
   needle: string,
-): [number, number] {
+): [number, number] | undefined {
   const locations = parse(input);
   const pending: Array<string> = [needle];
 
   while (pending.length) {
-    const key = pending.shift()!;
+    const key = pending.shift();
+
+    if (!key) continue;
+
     const p = locations.get(key);
 
-    if (!p) {
-      console.error(new Error(`${key} not found`));
-
-      break;
-    }
+    if (!p) continue;
 
     if ("between" in p) {
       const [a, b] = p.between;
       const [la, lb] = [a, b].map((p) => locations.get(p));
 
-      if (!la) {
-        console.error(new Error(`${a} not found`));
-
-        break;
-      }
-
-      if (!lb) {
-        console.error(new Error(`${b} not found`));
-
-        break;
-      }
+      if (!la || !lb) continue;
 
       if ("at" in la && "at" in lb) {
         const [xa, ya] = la.at;
@@ -99,13 +90,9 @@ function find(
       }
     } else if ("from" in p) {
       const [x, y, a] = p.from;
-      const la = locations.get(a)!;
+      const la = locations.get(a);
 
-      if (!la) {
-        console.error(new Error(`${a} not found`));
-
-        break;
-      }
+      if (!la) continue;
 
       if ("at" in la) {
         const [xa, ya] = la.at;
@@ -125,18 +112,18 @@ function find(
     }
   }
 
-  return [0, 0];
+  return undefined;
 }
 
 export function part1(
   input: string,
-): [number, number] {
+): [number, number] | undefined {
   return find(input, "SHOVEL");
 }
 
 export function part2(
   input: string,
-): [number, number] {
+): [number, number] | undefined {
   return find(input, "X");
 }
 
