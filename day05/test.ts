@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert";
-import { part1, part2 } from "./day-05.ts";
+import { part1, part2 } from "./mod.ts";
 
 test("day 5", () => {
   const input = `[9] [*9] [/2] [1->9] [oct] [bksp]`;

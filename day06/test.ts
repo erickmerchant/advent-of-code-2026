@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert";
-import { part1 } from "./day-06.ts";
+import { part1 } from "./mod.ts";
 
 test("day 6", () => {
   const input = `

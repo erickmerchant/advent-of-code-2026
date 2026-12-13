@@ -79,7 +79,7 @@ export function part2(
 }
 
 export async function run() {
-  const input = await readFile("./day-03.txt", "utf-8");
+  const input = await readFile(new URL("./input.txt", import.meta.url), "utf-8");
 
   console.log(part1(input));
 

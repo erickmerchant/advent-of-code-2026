@@ -35,7 +35,7 @@ export function* day1(input: string): Iterable<number> {
 }
 
 export async function run() {
-  const input = await readFile("./day-01.txt", "utf-8");
+  const input = await readFile(new URL("./input.txt", import.meta.url), "utf-8");
 
   for (const result of day1(input)) {
     console.log(result);

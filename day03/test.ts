@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert";
-import { part1, part2 } from "./day-03.ts";
+import { part1, part2 } from "./mod.ts";
 
 test("day 3", () => {
   assert.equal(
