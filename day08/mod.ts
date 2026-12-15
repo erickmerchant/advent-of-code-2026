@@ -51,10 +51,6 @@ export async function run() {
   );
 
   console.log(part1(input));
-
-  // console.log(part2(input));
-
-  console.log(undefined);
 }
 
 if (import.meta.main) {

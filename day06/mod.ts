@@ -4,14 +4,10 @@ function parse(input: string): Map<number, Set<number>> {
   const nodes: Map<number, Set<number>> = new Map();
 
   function set(id: number, ...links: Array<number>) {
-    const node = nodes.get(id);
+    const node = nodes.getOrInsert(id, new Set());
 
-    if (node) {
-      for (const link of links) {
-        node.add(link);
-      }
-    } else {
-      nodes.set(id, new Set(links));
+    for (const link of links) {
+      node.add(link);
     }
   }
 
@@ -153,7 +149,10 @@ export function part2(
 }
 
 export async function run() {
-  const input = await readFile(new URL("./input.txt", import.meta.url), "utf-8");
+  const input = await readFile(
+    new URL("./input.txt", import.meta.url),
+    "utf-8",
+  );
 
   console.log(part1(input));
 

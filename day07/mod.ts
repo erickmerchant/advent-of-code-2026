@@ -128,11 +128,12 @@ export function part2(
 }
 
 export async function run() {
-  const input = await readFile(new URL("./input.txt", import.meta.url), "utf-8");
+  const input = await readFile(
+    new URL("./input.txt", import.meta.url),
+    "utf-8",
+  );
 
   console.log(part1(input));
-
-  console.log(part2(input));
 }
 
 if (import.meta.main) {
