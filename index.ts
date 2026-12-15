@@ -7,6 +7,7 @@ import * as day06 from "./day06/mod.ts";
 import * as day07 from "./day07/mod.ts";
 import * as day08 from "./day08/mod.ts";
 import * as day09 from "./day09/mod.ts";
+import * as day10 from "./day10/mod.ts";
 
 if (import.meta.main) {
   await day01.run();
@@ -18,4 +19,5 @@ if (import.meta.main) {
   await day07.run();
   await day08.run();
   await day09.run();
+  await day10.run();
 }
